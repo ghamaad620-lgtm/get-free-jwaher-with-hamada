@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شحن جواهر فري فاير مجاناً</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .gems-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .gem-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .gem-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .gem-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .gem-option span {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading-screen,
+        .success-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .loading-screen.active,
+        .success-screen.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #666;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #4CAF50;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            color: white;
+        }
+
+        .success-text {
+            color: #4CAF50;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .success-details {
+            color: #666;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* وضع المطور */
+        .developer-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .stats-container {
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .stat-title {
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .stat-value {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .user-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-right: 4px solid #667eea;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .user-details {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة تسجيل الدخول -->
+        <div class="login-screen" id="loginScreen">
+            <div class="logo">
+                <h1>🔥 شحن جواهر فري فاير مجاناً</h1>
+                <p>سجل دخول للحصول على جواهر مجانية</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginName">اسم اللاعب</label>
+                    <input 
+                        type="text" 
+                        id="loginName" 
+                        placeholder="أدخل اسم اللاعب"
+                        required
+                    >
+                    <div class="error-message" id="nameError">الرجاء إدخال اسم اللاعب</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginId">معرف اللاعب (Player ID)</label>
+                    <input 
+                        type="text" 
+                        id="loginId" 
+                        placeholder="أدخل معرف مكون من 10 أرقام"
+                        maxlength="10"
+                        required
+                    >
+                    <div class="error-message" id="loginIdError">يجب إدخال 10 أرقام فقط</div>
+                </div>
+
+                <button type="submit" class="submit-btn">تسجيل الدخول 🚀</button>
+            </form>
+        </div>
+
+        <!-- شاشة الإدخال -->
+        <div class="form-screen hidden" id="formScreen">
+            <div class="logo">
+                <h1>🔥 شحن جواهر فري فاير مجاناً</h1>
+                <p>احصل على جواهر مجانية الآن!</p>
+                <div style="margin-top: 15px;">
+                    <span style="color: #666; font-size: 14px;">مرحباً، <strong id="welcomeName"></strong></span>
+                </div>
+            </div>
+
+            <form id="chargeForm">
+                <div class="form-group">
+                    <label for="playerId">معرف اللاعب (Player ID)</label>
+                    <input 
+                        type="text" 
+                        id="playerId" 
+                        placeholder="أدخل معرف مكون من 10 أرقام"
+                        maxlength="10"
+                        required
+                    >
+                    <div class="error-message" id="idError">يجب إدخال 10 أرقام فقط</div>
+                </div>
+
+                <div class="form-group">
+                    <label>اختر كمية الجواهر</label>
+                    <div class="gems-options">
+                        <div class="gem-option" data-value="100">
+                            <span>💎</span>
+                            <span>100</span>
+                        </div>
+                        <div class="gem-option" data-value="200">
+                            <span>💎</span>
+                            <span>200</span>
+                        </div>
+                        <div class="gem-option" data-value="300">
+                            <span>💎</span>
+                            <span>300</span>
+                        </div>
+                        <div class="gem-option" data-value="700">
+                            <span>💎</span>
+                            <span>700</span>
+                        </div>
+                        <div class="gem-option" data-value="1000">
+                            <span>💎</span>
+                            <span>1000</span>
+                        </div>
+                        <div class="gem-option" data-value="1500">
+                            <span>💎</span>
+                            <span>1500</span>
+                        </div>
+                    </div>
+                    <div class="error-message" id="gemError">يرجى اختيار كمية الجواهر</div>
+                </div>
+
+                <button type="submit" class="submit-btn">شحن الجواهر 🚀</button>
+            </form>
+        </div>
+
+        <!-- وضع المطور -->
+        <div class="developer-screen hidden" id="developerScreen">
+            <div class="logo">
+                <h1>🔥 وضع المطور</h1>
+                <div class="developer-badge">👨‍💻 مطور الموقع</div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 20px;">
+                <p style="color: #666;">مرحباً، <strong>حمادة</strong></p>
+                <p style="color: #999; font-size: 14px;">ID: 9833139190</p>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">📊 إجمالي الزوار</span>
+                        <span class="stat-value" id="totalVisitors">0</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">💎 إجمالي الجواهر المشحونة</span>
+                        <span class="stat-value" id="totalGems">0</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">👥 قائمة المستخدمين</span>
+                    </div>
+                    <div class="user-list" id="userList">
+                        <p style="text-align: center; color: #999; padding: 20px;">لا يوجد مستخدمين بعد</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+        </div>
+
+        <!-- شاشة التحميل -->
+        <div class="loading-screen" id="loadingScreen">
+            <div class="logo">
+                <h1>🔥 شحن جواهر فري فاير</h1>
+            </div>
+            <div class="spinner"></div>
+            <div class="loading-text">جاري شحن الجواهر...</div>
+            <div class="loading-text">الرجاء الانتظار</div>
+        </div>
+
+        <!-- شاشة النجاح -->
+        <div class="success-screen" id="successScreen">
+            <div class="logo">
+                <h1>🔥 شحن جواهر فري فاير</h1>
+            </div>
+            <div class="success-icon">✓</div>
+            <div class="success-text">تم الشحن بنجاح!</div>
+            <div class="success-details" id="successDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedGems = null;
+        let currentUser = null;
+        let isDeveloper = false;
+        
+        // بيانات المطور
+        const DEVELOPER_NAME = "حمادة";
+        const DEVELOPER_ID = "9833139190";
+
+        // قاعدة بيانات وهمية للمستخدمين (في الواقع، ستحتاج إلى قاعدة بيانات حقيقية)
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+
+        // عند تحميل الصفحة، تحقق من وجود جلسة نشطة
+        window.onload = function() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                if (currentUser.name === DEVELOPER_NAME && currentUser.id === DEVELOPER_ID) {
+                    showDeveloperScreen();
+                } else {
+                    showFormScreen();
+                }
+            }
+        };
+
+        // التعامل مع تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('loginName').value.trim();
+            const id = document.getElementById('loginId').value;
+            
+            let hasError = false;
+
+            // التحقق من الاسم
+            if (!name) {
+                document.getElementById('nameError').style.display = 'block';
+                hasError = true;
+            } else {
+                document.getElementById('nameError').style.display = 'none';
+            }
+
+            // التحقق من المعرف
+            if (id.length !== 10) {
+                document.getElementById('loginIdError').style.display = 'block';
+                hasError = true;
+            } else {
+                document.getElementById('loginIdError').style.display = 'none';
+            }
+
+            if (hasError) return;
+
+            currentUser = { name, id };
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            // التحقق إذا كان المطور
+            if (name === DEVELOPER_NAME && id === DEVELOPER_ID) {
+                isDeveloper = true;
+                showDeveloperScreen();
+            } else {
+                showFormScreen();
+            }
+        });
+
+        // عرض شاشة الشحن
+        function showFormScreen() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('formScreen').classList.remove('hidden');
+            document.getElementById('welcomeName').textContent = currentUser.name;
+            document.getElementById('playerId').value = currentUser.id;
+        }
+
+        // عرض وضع المطور
+        function showDeveloperScreen() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('developerScreen').classList.remove('hidden');
+            updateDeveloperStats();
+        }
+
+        // تحديث إحصائيات المطور
+        function updateDeveloperStats() {
+            const totalVisitors = users.length;
+            const totalGems = users.reduce((sum, user) => sum + parseInt(user.gems || 0), 0);
+            
+            document.getElementById('totalVisitors').textContent = totalVisitors;
+            document.getElementById('totalGems').textContent = totalGems.toLocaleString();
+
+            const userListDiv = document.getElementById('userList');
+            
+            if (users.length === 0) {
+                userListDiv.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">لا يوجد مستخدمين بعد</p>';
+            } else {
+                userListDiv.innerHTML = users.map(user => `
+                    <div class="user-item">
+                        <div class="user-name">👤 ${user.name}</div>
+                        <div class="user-details">
+                            🆔 المعرف: ${user.id}<br>
+                            💎 الجواهر: ${user.gems}<br>
+                            🕐 التاريخ: ${user.date}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            isDeveloper = false;
+            document.getElementById('developerScreen').classList.add('hidden');
+            document.getElementById('formScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+        }
+
+        // التحقق من إدخال الأرقام فقط
+        document.getElementById('loginId').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        document.getElementById('playerId').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        // التعامل مع اختيار الجواهر
+        document.querySelectorAll('.gem-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.gem-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                this.classList.add('selected');
+                selectedGems = this.getAttribute('data-value');
+                document.getElementById('gemError').style.display = 'none';
+            });
+        });
+
+        // التعامل مع إرسال نموذج الشحن
+        document.getElementById('chargeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const playerId = document.getElementById('playerId').value;
+            const idError = document.getElementById('idError');
+            const gemError = document.getElementById('gemError');
+            
+            let hasError = false;
+
+            if (playerId.length !== 10) {
+                idError.style.display = 'block';
+                hasError = true;
+            } else {
+                idError.style.display = 'none';
+            }
+
+            if (!selectedGems) {
+                gemError.style.display = 'block';
+                hasError = true;
+            } else {
+                gemError.style.display = 'none';
+            }
+
+            if (hasError) return;
+
+            // حفظ بيانات المستخدم
+            const now = new Date();
+            const userRecord = {
+                name: currentUser.name,
+                id: playerId,
+                gems: selectedGems,
+                date: now.toLocaleString('ar-DZ')
+            };
+
+            users.push(userRecord);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // إخفاء شاشة الإدخال وإظهار شاشة التحميل
+            document.getElementById('formScreen').classList.add('hidden');
+            document.getElementById('loadingScreen').classList.add('active');
+
+            // بعد 3 ثواني، إظهار شاشة النجاح
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.remove('active');
+                document.getElementById('successScreen').classList.add('active');
+                document.getElementById('successDetails').innerHTML = 
+                    `تم شحن <strong>${selectedGems}</strong> جوهرة<br>للحساب: <strong>${playerId}</strong><br>اللاعب: <strong>${currentUser.name}</strong>`;
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
